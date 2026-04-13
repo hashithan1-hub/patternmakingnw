@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SD PAT | Professional Digital Pattern Making & Garment Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-dark: #0f172a;
+            --primary-blue: #1e3a8a;
+            --accent-orange: #f97316;
+            --accent-orange-light: #fb923c;
+            --silver: #c0c0c0;
+            --silver-light: #e8e8e8;
+            --white: #ffffff;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-600: #475569;
+            --gray-800: #1e293b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--gray-800);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 0.5rem 0;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(192, 192, 192, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 55px;
+            width: auto;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover .logo-img {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--silver-light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-orange);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-orange);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            color: var(--silver);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0f1a 0%, #1a1f2e 50%, #0f172a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 100px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://kimi-web-img.moonshot.cn/img/s3.eu-west-2.amazonaws.com/dfc9d3e520aa483c30a8666384b906de2999a7e9.jpeg') center/cover;
+            opacity: 0.1;
+        }
+
+        .hero-pattern {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(30deg, rgba(249, 115, 22, 0.03) 12%, transparent 12.5%, transparent 87%, rgba(249, 115, 22, 0.03) 87.5%, rgba(249, 115, 22, 0.03)),
+                linear-gradient(150deg, rgba(192, 192, 192, 0.02) 12%, transparent 12.5%, transparent 87%, rgba(192, 192, 192, 0.02) 87.5%, rgba(192, 192, 192, 0.02));
+            background-size: 80px 140px;
+            animation: patternMove 20s linear infinite;
+        }
+
+        @keyframes patternMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(80px, 140px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 1000px;
+            padding: 0 2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-logo {
+            width: 280px;
+            height: auto;
+            margin-bottom: 2rem;
+            filter: drop-shadow(0 10px 30px rgba(0,0,0,0.5));
+            animation: logoGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes logoGlow {
+            from {
+                filter: drop-shadow(0 10px 30px rgba(0,0,0,0.5)) brightness(1);
+            }
+            to {
+                filter: drop-shadow(0 10px 40px rgba(249, 115, 22, 0.2)) brightness(1.1);
+            }
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(249, 115, 22, 0.15);
+            color: var(--accent-orange);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(249, 115, 22, 0.3);
+            animation: pulse 2s infinite;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(249, 115, 22, 0); }
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero h1 span {
+            color: var(--accent-orange);
+        }
+
+        .hero-tagline {
+            font-size: 1.4rem;
+            color: var(--silver);
+            margin-bottom: 2rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .online-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(192, 192, 192, 0.1);
+            color: var(--silver-light);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            margin-bottom: 2.5rem;
+            border: 1px solid rgba(192, 192, 192, 0.2);
+        }
+
+        .online-badge i {
+            color: #10b981;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1.1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-orange-light));
+            color: var(--white);
+            box-shadow: 0 4px 20px rgba(249, 115, 22, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(249, 115, 22, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--silver-light);
+            border: 2px solid var(--silver);
+        }
+
+        .btn-secondary:hover {
+            background: var(--silver);
+            color: var(--primary-dark);
+            transform: translateY(-3px);
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: var(--white);
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.6);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--gray-600);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-tag {
+            display: inline-block;
+            color: var(--accent-orange);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Services Section */
+        .services {
+            background: linear-gradient(180deg, var(--gray-100) 0%, var(--white) 100%);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--gray-200);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-orange), var(--accent-orange-light));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card.featured {
+            border: 2px solid var(--accent-orange);
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(249, 115, 22, 0.15);
+            background: linear-gradient(135deg, var(--white) 0%, rgba(249, 115, 22, 0.03) 100%);
+        }
+
+        .service-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .best-value {
+            position: absolute;
+            top: 1.2rem;
+            right: -2.5rem;
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-orange-light));
+            color: var(--white);
+            padding: 0.4rem 3rem;
+            font-size: 0.75rem;
+            font-weight: 800;
+            transform: rotate(45deg);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .service-icon {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-dark));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 20px rgba(30, 58, 138, 0.3);
+        }
+
+        .service-card.featured .service-icon {
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-orange-light));
+            box-shadow: 0 8px 20px rgba(249, 115, 22, 0.3);
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+
+        .service-card p {
+            color: var(--gray-600);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .price {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--accent-orange);
+            display: flex;
+            align-items: baseline;
+            gap: 0.3rem;
+        }
+
+        .price-currency {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gray-600);
+        }
+
+        /* About Section */
+        .about {
+            background: var(--white);
+            position: relative;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--silver), transparent);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .experience-badge {
+            position: absolute;
+            bottom: -25px;
+            right: -25px;
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-orange-light));
+            color: var(--white);
+            padding: 1.8rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(249, 115, 22, 0.4);
+            border: 3px solid var(--white);
+        }
+
+        .experience-badge .years {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 0.2rem;
+        }
+
+        .experience-badge .text {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .about-text h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-dark);
+            line-height: 1.2;
+        }
+
+        .about-text p {
+            color: var(--gray-600);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .software-highlight {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: linear-gradient(135deg, var(--gray-100), var(--white));
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-top: 1.5rem;
+            border: 2px solid var(--gray-200);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .software-highlight i {
+            color: var(--accent-orange);
+            font-size: 1.2rem;
+        }
+
+        /* Features Section */
+        .features {
+            background: linear-gradient(135deg, #0a0f1a 0%, #1a1f2e 50%, #0f172a 100%);
+            color: var(--white);
+            position: relative;
+        }
+
+        .features::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://kimi-web-img.moonshot.cn/img/cdn.prod.website-files.com/5934b44e35c5e12236d3becbd55d14361a8bebb3.png') center/cover;
+            opacity: 0.05;
+        }
+
+        .features .section-header h2 {
+            color: var(--white);
+        }
+
+        .features .section-header p {
+            color: var(--silver);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-item {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(192, 192, 192, 0.1);
+        }
+
+        .feature-item:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--accent-orange);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-orange-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: var(--white);
+            box-shadow: 0 10px 30px rgba(249, 115, 22, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-item:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .feature-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .feature-item p {
+            color: var(--silver);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(180deg, var(--gray-100) 0%, var(--white) 100%);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .contact-info h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+        }
+
+        .contact-info > p {
+            color: var(--gray-600);
+            margin-bottom: 2.5rem;
+            font-size: 1.15rem;
+            line-height: 1.7;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-card {
+            background: var(--white);
+            padding: 1.8rem;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            transition: all 0.3s ease;
+            border: 1px solid var(--gray-200);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .contact-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            border-color: var(--accent-orange);
+        }
+
+        .contact-icon {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-orange-light));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.6rem;
+            flex-shrink: 0;
+            box-shadow: 0 8px 20px rgba(249, 115, 22, 0.3);
+        }
+
+        .contact-details h3 {
+            font-size: 1.1rem;
+            color: var(--gray-600);
+            margin-bottom: 0.3rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-details p {
+            color: var(--primary-dark);
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .whatsapp-cta {
+            margin-top: 2.5rem;
+        }
+
+        .btn-large {
+            padding: 1.3rem 3rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-visual {
+            position: relative;
+        }
+
+        .contact-visual img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .floating-card {
+            position: absolute;
+            bottom: 30px;
+            left: -30px;
+            background: var(--white);
+            padding: 1.8rem;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            max-width: 280px;
+            border-left: 4px solid var(--accent-orange);
+        }
+
+        .floating-card h4 {
+            color: var(--accent-orange);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .floating-card p {
+            color: var(--gray-600);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .online-only-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.1), rgba(249, 115, 22, 0.05));
+            color: var(--accent-orange);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-top: 1.5rem;
+            border: 1px solid rgba(249, 115, 22, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0f1a;
+            color: var(--white);
+            padding: 4rem 0 1.5rem;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent-orange), var(--silver), var(--accent-orange), transparent);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1.2rem;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .footer-section .footer-logo {
+            width: 60px;
+            height: auto;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: var(--silver);
+            text-decoration: none;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-orange);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(192, 192, 192, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: var(--silver);
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom .online-only-badge {
+            margin-top: 1rem;
+            background: rgba(192, 192, 192, 0.1);
+            color: var(--silver);
+            border-color: rgba(192, 192, 192, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero-logo {
+                width: 220px;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-tagline {
+                font-size: 1.1rem;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .about-image {
+                order: -1;
+            }
+
+            .service-card.featured {
+                transform: scale(1);
+            }
+
+            .service-card.featured:hover {
+                transform: scale(1) translateY(-10px);
+            }
+
+            .experience-badge {
+                right: 20px;
+                bottom: 20px;
+            }
+
+            .floating-card {
+                left: 20px;
+                bottom: 20px;
+            }
+
+            .section-header h2 {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-logo {
+                width: 180px;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero-tagline {
+                font-size: 0.9rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .btn {
+                padding: 1rem 2rem;
+                font-size: 0.9rem;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+                padding: 0 1rem;
+            }
+        }
+
+        /* Scroll Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Logo watermark in features section */
+        .logo-watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: auto;
+            opacity: 0.03;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <img src="/mnt/kimi/upload/IMG-20260323-WA0003.jpg" alt="SD PAT Logo" class="logo-img">
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#why-us">Why Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-pattern"></div>
+        <div class="hero-content">
+            <img src="/mnt/kimi/upload/IMG-20260323-WA0003.jpg" alt="SD PAT Apparel Solutions" class="hero-logo">
+            <div class="badge">
+                <i class="fas fa-star"></i> Trusted by Garment Factories & Designers
+            </div>
+            <h1>Professional Digital Pattern Making for Your <span>Garment Business</span></h1>
+            <p class="hero-tagline">Professional Digital Pattern Making & Garment Solutions</p>
+            <div class="online-badge">
+                <i class="fas fa-wifi"></i>
+                <span>100% Online Service Only - No Physical Location</span>
+            </div>
+            <div class="hero-buttons">
+                <a href="#services" class="btn btn-primary">
+                    <i class="fas fa-shopping-cart"></i> Order Now
+                </a>
+                <a href="https://wa.me/94757056487" target="_blank" class="btn btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i> Contact via WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Our Services</span>
+                <h2>Professional Pattern Making Services</h2>
+                <p>High-quality digital pattern solutions tailored for garment factories, small businesses, and home-based designers</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-ruler-combined"></i>
+                    </div>
+                    <h3>Pattern Making & Grading</h3>
+                    <p>Complete digital pattern creation with professional grading for all sizes. Precise measurements and industry-standard output.</p>
+                    <div class="price">
+                        6,000 <span class="price-currency">LKR</span>
+                    </div>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-edit"></i>
+                    </div>
+                    <h3>Pattern Adjustment</h3>
+                    <p>Modify and refine existing patterns. Perfect for design tweaks, fit improvements, and style modifications.</p>
+                    <div class="price">
+                        2,000 <span class="price-currency">LKR</span>
+                    </div>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-th"></i>
+                    </div>
+                    <h3>Marker Making</h3>
+                    <p>Efficient marker creation for optimal fabric utilization. Reduce waste and maximize production efficiency.</p>
+                    <div class="price">
+                        2,000 <span class="price-currency">LKR</span>
+                    </div>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-boxes"></i>
+                    </div>
+                    <h3>Bulk Order Handling</h3>
+                    <p>Comprehensive bulk production support including marker planning, cut planning, and size ratio balancing.</p>
+                    <div class="price">
+                        3,500 <span class="price-currency">LKR</span>
+                    </div>
+                </div>
+
+                <div class="service-card featured fade-in">
+                    <div class="best-value">Best Value</div>
+                    <div class="service-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3>Full Package</h3>
+                    <p>Complete end-to-end solution from sample to bulk production. Includes pattern making, grading, marker making, and bulk planning.</p>
+                    <div class="price">
+                        11,500 <span class="price-currency">LKR</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text fade-in">
+                    <span class="section-tag">About Us</span>
+                    <h2>5 Years of Excellence in Digital Pattern Making</h2>
+                    <p>SD PAT brings professional digital pattern-making services to garment businesses of all sizes. With 5 years of industry experience, we understand the precision and accuracy required in garment production.</p>
+                    <p>We utilize industry-leading <strong>Gerber Accumark software</strong> to deliver high-accuracy, industry-standard digital patterns that meet the demanding requirements of modern garment manufacturing.</p>
+                    <p>Our online-only service model ensures fast, reliable delivery of your pattern files directly to your inbox, eliminating geographical barriers and enabling seamless collaboration with clients across Sri Lanka.</p>
+                    <div class="software-highlight">
+                        <i class="fas fa-check-circle"></i>
+                        Powered by Gerber Accumark Software
+                    </div>
+                </div>
+                <div class="about-image fade-in">
+                    <img src="https://kimi-web-img.moonshot.cn/img/cdn.prod.website-files.com/5934b44e35c5e12236d3becbd55d14361a8bebb3.png" alt="Digital Pattern Making">
+                    <div class="experience-badge">
+                        <div class="years">5+</div>
+                        <div class="text">Years<br>Experience</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="why-us">
+        <div class="container">
+            <div class="section-header fade-in">
+                <span class="section-tag">Why Choose Us</span>
+                <h2>Features That Set Us Apart</h2>
+                <p>Professional service designed for the modern garment industry</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-item fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <h3>100% Online Service</h3>
+                    <p>No physical location needed. Submit orders and receive files digitally from anywhere in Sri Lanka.</p>
+                </div>
+
+                <div class="feature-item fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Fast Delivery</h3>
+                    <p>Quick turnaround times to keep your production schedule on track. Reliable and punctual service.</p>
+                </div>
+
+                <div class="feature-item fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Industry Standard Software</h3>
+                    <p>Professional Gerber Accumark software ensuring compatibility with major garment factories worldwide.</p>
+                </div>
+
+                <div class="feature-item fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <h3>Affordable Pricing</h3>
+                    <p>Competitive rates designed to support both small home-based designers and large garment factories.</p>
+                </div>
+
+                <div class="feature-item fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <h3>All Business Sizes</h3>
+                    <p>Whether you're a home-based designer or a large factory, our services scale to meet your needs.</p>
+                </div>
+
+                <div class="feature-item fade-in">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Dedicated Support</h3>
+                    <p>Personalized attention to every project. We're available via WhatsApp for any questions or concerns.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-content">
+                <div class="contact-info fade-in">
+                    <span class="section-tag">Get In Touch</span>
+                    <h2>Ready to Start Your Project?</h2>
+                    <p>Contact us anytime for orders and inquiries. We're here to help bring your garment designs to life with professional digital patterns.</p>
+                    
+                    <div class="contact-methods">
+                        <div class="contact-card">
+                            <div class="contact-icon">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>WhatsApp / Phone</h3>
+                                <p>075 705 6487</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-card">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>Response Time</h3>
+                                <p>Usually within 24 hours</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="whatsapp-cta">
+                        <a href="https://wa.me/94757056487" target="_blank" class="btn btn-whatsapp btn-large">
+                            <i class="fab fa-whatsapp"></i> Chat on WhatsApp Now
+                        </a>
+                    </div>
+
+                    <div class="online-only-badge">
+                        <i class="fas fa-info-circle"></i> Online Service Only - No Physical Address
+                    </div>
+                </div>
+
+                <div class="contact-visual fade-in">
+                    <img src="https://kimi-web-img.moonshot.cn/img/s3.eu-west-2.amazonaws.com/cf7fe787d7315845d4917a2e876e5e6b01c7d7ed.jpeg" alt="Pattern Cutting">
+                    <div class="floating-card">
+                        <h4><i class="fas fa-check-circle"></i> Quality Assured</h4>
+                        <p>Every pattern is checked for accuracy and industry compliance before delivery.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <img src="/mnt/kimi/upload/IMG-20260323-WA0003.jpg" alt="SD PAT Logo" class="footer-logo">
+                    <p>Professional Digital Pattern Making & Garment Solutions. Serving garment factories, small businesses, and home-based designers across Sri Lanka.</p>
+                    <div class="online-only-badge">
+                        <i class="fas fa-wifi"></i> 100% Online Service
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <p>
+                        <a href="#home">Home</a><br>
+                        <a href="#services">Services</a><br>
+                        <a href="#about">About Us</a><br>
+                        <a href="#why-us">Why Choose Us</a><br>
+                        <a href="#contact">Contact</a>
+                    </p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>
+                        <i class="fab fa-whatsapp"></i> 075 705 6487<br>
+                        <i class="fas fa-envelope"></i> Online Service Only<br>
+                        <i class="fas fa-clock"></i> Available 24/7 for Inquiries
+                    </p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 SD PAT. All rights reserved. | Professional Digital Pattern Making Services</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(10, 15, 26, 0.99)';
+                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.3)';
+            } else {
+                navbar.style.background = 'rgba(15, 23, 42, 0.98)';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+
+        // Smooth Scroll for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
